@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Onion.Domain.Data;
 using Onion.Repository.IRepository;
 using System;
@@ -11,14 +12,16 @@ namespace Onion.Repository.Repository
     {
         private readonly ApplicationDbContext _context;
         private readonly IServiceProvider _serviceProvider;
+        private readonly ILogger<UnitOfWork> logger;
 
         // Backing fields for lazy loading
         private IStudentRepository _students;
 
-        public UnitOfWork(ApplicationDbContext context, IServiceProvider serviceProvider)
+        public UnitOfWork(ApplicationDbContext context, IServiceProvider serviceProvider, ILogger<UnitOfWork> logger)
         {
             _context = context;
             _serviceProvider = serviceProvider;
+            this.logger = logger;
         }
 
         // Lazy instantiation using ServiceProvider

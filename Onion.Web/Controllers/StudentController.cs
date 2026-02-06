@@ -9,8 +9,13 @@ namespace Onion.Web.Controllers
     public class StudentController : ControllerBase
     {
         private readonly IStudentService _studentService;
+        private readonly ILogger<StudentService> logger;
 
-        public StudentController(IStudentService studentService) => _studentService = studentService;
+        public StudentController(IStudentService studentService, ILogger<StudentService> logger)
+        {
+            _studentService = studentService;
+            this.logger = logger;
+        }
 
         [HttpPost]
         public IActionResult Create(Students student) => Ok(_studentService.CreateStudent(student));
