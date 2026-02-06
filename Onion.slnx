@@ -2,5 +2,6 @@
   <Project Path="Onion.Domain/Onion.Domain.csproj" />
   <Project Path="Onion.Repository/Onion.Repository.csproj" />
   <Project Path="Onion.Service/Onion.Service.csproj" />
+  <Project Path="Onion.Test/Onion.Test.csproj" />
   <Project Path="Onion.Web/Onion.Web.csproj" />
 </Solution>
