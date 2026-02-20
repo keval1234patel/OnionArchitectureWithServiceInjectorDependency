@@ -5,7 +5,7 @@ using Onion.Service;
 namespace Onion.Web.Controllers
 {
     [ApiController]
-    [Route("[controller][action]")]
+    [Route("[controller]/[action]")]
     public class StudentController : ControllerBase
     {
         private readonly IStudentService _studentService;
@@ -22,5 +22,9 @@ namespace Onion.Web.Controllers
 
         [HttpGet("{id}")]
         public IActionResult Get(int id) => Ok(_studentService.GetStudent(id));
+
+        [HttpGet]
+        public IActionResult Get2(int id) => Ok("I am static method");
+
     }
 }
